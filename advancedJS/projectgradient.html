@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+  <html lang ="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Event Object Example</title>
+        <link rel="stylesheet" href="style.css" />
+        <!-- https://mycolor.space/gradient?ori=to+right+top&hex=%23371105&hex2=%23632BD1&sub=1 -->
+         <style>
+           *  {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+             }
+         </style>
+        </head>
+        <body>
+            <section>
+                <div>
+                    <button id="myButton">#051937</button>
+                    <button id="myButton2">#008793</button>
+                </div>
+                <h2>copy your code here</h2>
+                <div class="copyCode">
+                    background-image: linear-gradient(to right, rgb(92, 145, 229), rgb(152,
+                    63, 198))
+                </div>
+            </section>
+            <script>
+                let btn1 = document.getElementById("myButton");
+                let btn2 = document.getElementById("myButton2");
+                let copyDiv = document.querySelector(".copyCode");
+                let rgb1 = "#004773";
+                let rgb2 = "#54d542";
+                //todo to get the default color we can add the actual color here
+
+
+                const hexValues = ()  => {
+                    let myhexValues = "0123456789abcdef";
+                    let colors ="#";
+                    for (let i = 0; i < 6; i++) {
+                    console.log(myHexaValues[Math.floor(Math.random() * 16)]);
+                    }
+                    return colors;
+                };
+
+                const handleButton1 = ()  => {
+                 rgb1 = hexValues();
+                console.log(rgb1);
+                btn.innerText = rgb1;
+                document.body.style.backgroundImage =  "linear-gradient(to right, ${rgb1}, ${rgb2})";
+                copyDiv.innerHTML = 'background-image: linear-gradient(to right,${rgb1}, ${rgb2})';
+                };
+
+                const handleButton2 = ()  => {
+                 rgb2 = hexValues();
+                console.log(rgb2);
+                 btn.innerText = rgb2;
+                document.body.style.backgroundImage =  "linear-gradient(to right, ${rgb1}, ${rgb2})";
+                copyDiv.innerHTML = 'background-image: linear-gradient(to right,${rgb1}, ${rgb2})';
+                };
+                
+
+                btn1.addEventListener("click", handleButton1);
+                btn2.addEventListener("click", handleButton2);
+
+                copyDiv.addEventListener("click" , () => {
+                    navigate.clipboard.writetText(copyDiv.innerText);
+                });
+            </script>
+        </body>

@@ -1,0 +1,1 @@
+console.log("I am ane external JS file");
